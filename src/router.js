@@ -3,6 +3,7 @@ import Home from './views/Home.vue';
 import Login from './views/Login.vue';
 import Dashboard from './views/Dashboard.vue';
 import ScanPage from './views/ScanPage.vue';
+import AdminPanel from './components/AdminPanel.vue';  // ← ADD THIS
 import store from './store';
 
 const routes = [
@@ -28,6 +29,13 @@ const routes = [
     component: ScanPage,
     meta: { requiresAuth: true },
   },
+  // ← ADD THIS ROUTE:
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: AdminPanel,
+    meta: { requiresAuth: true, requiresAdmin: true },
+  },
 ];
 
 const router = createRouter({
@@ -38,9 +46,12 @@ const router = createRouter({
 // Navigation guard for protected routes
 router.beforeEach((to, from, next) => {
   const isAuthenticated = store.getters.isAuthenticated;
+  const isAdmin = store.getters.isAdmin;  // ← Make sure this exists
 
   if (to.meta.requiresAuth && !isAuthenticated) {
     next('/login');
+  } else if (to.meta.requiresAdmin && !isAdmin) {  // ← ADD THIS CHECK
+    next('/dashboard');
   } else if (to.name === 'Login' && isAuthenticated) {
     next('/dashboard');
   } else {
