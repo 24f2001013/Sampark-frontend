@@ -161,11 +161,19 @@ export default {
     };
 
     const rejectUser = async (userId) => {
-      if (!confirm('Are you sure you want to reject this registration?')) return;
-      
-      // You would need to add a reject endpoint in backend
-      showMessage('Reject functionality - Add endpoint in backend', 'error');
-    };
+  if (!confirm('Are you sure you want to reject this registration?')) return;
+  
+  approving.value = userId; // Reuse loading state
+  try {
+    await api.admin.rejectRegistration(userId);
+    showMessage('User registration rejected', 'success');
+    await fetchPendingUsers();
+  } catch (error) {
+    showMessage(error.message || 'Failed to reject user', 'error');
+  } finally {
+    approving.value = null;
+  }
+};
 
     const makeVIP = async (userId) => {
       // You would need to add a makeVIP endpoint in backend

@@ -90,6 +90,11 @@ export const adminAPI = {
       method: 'POST',
     }),
 
+  rejectRegistration: (userId) =>    // ← ADD THIS
+    apiCall(`/admin/reject/${userId}`, {
+      method: 'POST',
+    }),
+
   getAllUsers: () => apiCall('/admin/users'),
 };
 
