@@ -10,8 +10,8 @@
         <div class="cta-buttons">
           <router-link to="/login" class="btn btn-primary">Login</router-link>
           <a href="#register" class="btn btn-secondary">Register Now</a>
-          <button @click="showAboutSampark = true" class="btn btn-primary">About Sampark</button>
-          <button @click="showAboutPDEU = true" class="btn btn-primary">About PDEU</button>
+          <button @click="showAboutSampark = true" class="btn btn-secondary">About Sampark</button>
+          <button @click="showAboutPDEU = true" class="btn btn-secondary">About PDEU</button>
         </div>
       </div>
     </section>
