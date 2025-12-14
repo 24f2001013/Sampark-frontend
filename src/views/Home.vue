@@ -2,7 +2,7 @@
   <div class="home">
     <section class="hero">
       <div class="hero-content">
-        <h1>🎯 Welcome to Sampark</h1>
+        <h1> Welcome to Sampark 2026</h1>
         <p class="tagline">Connect, Network, Grow</p>
         <p class="description">
           Register for the event, get your unique NFC credentials, and start networking!
@@ -68,19 +68,23 @@
     <button class="close-btn" @click="showAboutSampark = false">✕</button>
     <h2>About Sampark</h2>
     <p>
-      Sampark is an innovative event networking platform designed to help participants 
-      connect meaningfully during events. Using NFC technology and smart QR codes, 
-      attendees can instantly exchange contact information, discover shared interests, 
-      and build valuable connections.
+      SAMPARK-2026 is a flagship state-level gathering aimed at presenting the annual roadmap 
+      of the IEEE Gujarat Section Executive Committee while fostering meaningful networking and 
+      social interaction among IEEE Student Branches across Gujarat. The event is designed to 
+      strengthen inter-institutional partnerships, encourage collaboration, and establish a 
+      unified plan of action for the forthcoming year.
+
+      The event is expected to host over 300 students from universities across Gujarat, along with
+      125 dedicated volunteers from the IEEE SCET Student Branch, making it a large-scale and 
+      impactful initiative. This year, Pandit Deendayal Energy University (PDEU) has been selected 
+      as the host institution for SAMPARK-2026, providing an excellent platform for students to engage
+      in a professionally enriching environment.
+
+      SAMPARK-2026 offers a remarkable opportunity for students from diverse academic backgrounds, 
+      encompassing all circuit branches, regardless of IEEE membership status. Participation in this 
+      prestigious state-level event will provide valuable exposure, promote knowledge exchange, and inspire 
+      students to actively contribute to the IEEE community while building lasting professional connections.
     </p>
-    <h3>Features:</h3>
-    <ul>
-      <li>🤝 Instant connection via NFC/QR scanning</li>
-      <li>👤 Personalized profiles with interests and themes</li>
-      <li>📊 Networking analytics and connection tracking</li>
-      <li>🎯 Theme-based participant discovery</li>
-      <li>💼 Professional networking made easy</li>
-    </ul>
   </div>
 </div>
 
@@ -97,11 +101,11 @@
     </p>
     <h3>Key Highlights:</h3>
     <ul>
-      <li>🎓 Premier energy and technology university</li>
-      <li>🏢 Strong industry partnerships and placements</li>
-      <li>🔬 Advanced research facilities</li>
-      <li>🌍 Global collaborations and exchange programs</li>
-      <li>💡 Innovation and entrepreneurship focus</li>
+      <li> Premier energy and technology university</li>
+      <li> Strong industry partnerships and placements</li>
+      <li> Advanced research facilities</li>
+      <li> Global collaborations and exchange programs</li>
+      <li> Innovation and entrepreneurship focus</li>
     </ul>
     <p>
       <strong>Website:</strong> <a href="https://www.pdpu.ac.in" target="_blank">www.pdpu.ac.in</a>
