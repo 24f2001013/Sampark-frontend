@@ -10,6 +10,8 @@
         <div class="cta-buttons">
           <router-link to="/login" class="btn btn-primary">Login</router-link>
           <a href="#register" class="btn btn-secondary">Register Now</a>
+          <button @click="showAboutSampark = true" class="btn btn-info">About Sampark</button>
+          <button @click="showAboutPDEU = true" class="btn btn-info">About PDEU</button>
         </div>
       </div>
     </section>
@@ -60,16 +62,72 @@
         </div>
       </div>
     </section>
+    <!-- About Sampark Modal -->
+<div v-if="showAboutSampark" class="modal-overlay" @click="showAboutSampark = false">
+  <div class="modal-content" @click.stop>
+    <button class="close-btn" @click="showAboutSampark = false">✕</button>
+    <h2>About Sampark</h2>
+    <p>
+      Sampark is an innovative event networking platform designed to help participants 
+      connect meaningfully during events. Using NFC technology and smart QR codes, 
+      attendees can instantly exchange contact information, discover shared interests, 
+      and build valuable connections.
+    </p>
+    <h3>Features:</h3>
+    <ul>
+      <li>🤝 Instant connection via NFC/QR scanning</li>
+      <li>👤 Personalized profiles with interests and themes</li>
+      <li>📊 Networking analytics and connection tracking</li>
+      <li>🎯 Theme-based participant discovery</li>
+      <li>💼 Professional networking made easy</li>
+    </ul>
+  </div>
+</div>
+
+<!-- About PDEU Modal -->
+<div v-if="showAboutPDEU" class="modal-overlay" @click="showAboutPDEU = false">
+  <div class="modal-content" @click.stop>
+    <button class="close-btn" @click="showAboutPDEU = false">✕</button>
+    <h2>About PDEU</h2>
+    <p>
+      Pandit Deendayal Energy University (PDEU) is a leading private university 
+      in Gujarat, India, specializing in energy, engineering, and technology education. 
+      Established in 2007, PDEU is known for its state-of-the-art facilities and 
+      industry-focused curriculum.
+    </p>
+    <h3>Key Highlights:</h3>
+    <ul>
+      <li>🎓 Premier energy and technology university</li>
+      <li>🏢 Strong industry partnerships and placements</li>
+      <li>🔬 Advanced research facilities</li>
+      <li>🌍 Global collaborations and exchange programs</li>
+      <li>💡 Innovation and entrepreneurship focus</li>
+    </ul>
+    <p>
+      <strong>Website:</strong> <a href="https://www.pdpu.ac.in" target="_blank">www.pdpu.ac.in</a>
+    </p>
+  </div>
+</div>
   </div>
 </template>
 
 <script>
+import { ref } from 'vue';
 import GoogleFormEmbed from '../components/GoogleFormEmbed.vue';
 
 export default {
   name: 'Home',
   components: {
     GoogleFormEmbed,
+  },
+  setup() {
+    const showAboutSampark = ref(false);
+    const showAboutPDEU = ref(false);
+
+    return {
+      showAboutSampark,
+      showAboutPDEU,
+    };
   },
 };
 </script>
@@ -195,4 +253,90 @@ h2 {
 .feature-card p {
   color: #666;
 }
+
+.btn-info {
+  background: #17a2b8;
+  color: white;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+  padding: 5px 10px;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.modal-content h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+.modal-content h3 {
+  color: #333;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.modal-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.modal-content ul li {
+  padding: 8px 0;
+  color: #666;
+}
+
+.modal-content a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.modal-content a:hover {
+  text-decoration: underline;
+}
+</style>
 </style>
